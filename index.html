@@ -2,39 +2,49 @@
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
-    <title>Wyxen Academy - Ders Tablosu</title>
+    <title>Wyxen Ders Programı</title>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
     <style>
         :root { --gold: #ffcc33; --panel-bg: rgba(14, 16, 22, 0.98); }
         * { margin: 0; padding: 0; box-sizing: border-box; overflow: hidden; }
-        body { background: transparent; width: 1190px; height: 800px; display: flex; justify-content: center; align-items: flex-start; padding-top: 50px; }
-        .lesson-panel { width: 1000px; background: var(--panel-bg); border-radius: 35px; padding: 40px; border: 2px solid rgba(255, 204, 51, 0.2); }
-        .header { text-align: center; margin-bottom: 30px; }
-        .header h1 { font-family: 'Cinzel', serif; color: var(--gold); font-size: 3.5rem; letter-spacing: 15px; }
-        .decorator { height: 2px; width: 300px; background: linear-gradient(90deg, transparent, var(--gold), transparent); margin: 10px auto; }
-        
-        .course-list { display: flex; flex-direction: column; gap: 15px; min-height: 200px; }
-        .course-node { 
-            background: rgba(255,255,255,0.02); border-radius: 20px; padding: 25px; 
-            display: flex; justify-content: space-between; align-items: center; 
-            border: 1px solid rgba(255,255,255,0.05); 
+        body { 
+            background: transparent; width: 1190px; height: 800px; 
+            display: flex; justify-content: center; align-items: flex-start; padding-top: 40px; 
         }
-        .course-info h3 { font-size: 2rem; font-weight: 800; color: #fff; text-transform: uppercase; }
-        .course-info p { color: #888; font-size: 1.1rem; }
+        .lesson-panel { 
+            width: 1050px; background: var(--panel-bg); border-radius: 35px; 
+            padding: 35px; border: 2px solid rgba(255, 204, 51, 0.2); 
+            box-shadow: 0 40px 80px rgba(0,0,0,0.8);
+        }
+        .header { text-align: center; margin-bottom: 25px; }
+        .header h1 { font-family: 'Cinzel', serif; color: var(--gold); font-size: 3.2rem; letter-spacing: 12px; }
+        .decorator { height: 2px; width: 280px; background: linear-gradient(90deg, transparent, var(--gold), transparent); margin: 8px auto; }
         
-        .meta-group { display: flex; gap: 15px; }
-        .meta-tag { background: #000; padding: 12px; border-radius: 12px; width: 130px; border: 1px solid rgba(255, 204, 51, 0.2); text-align: center; }
-        .meta-tag span { display: block; font-size: 0.7rem; color: var(--gold); font-weight: 800; margin-bottom: 3px; }
-        .meta-tag b { font-size: 1.2rem; color: #fff; }
+        .course-list { display: flex; flex-direction: column; gap: 12px; }
+        .course-node { 
+            background: rgba(255,255,255,0.02); border-radius: 18px; padding: 20px 30px; 
+            display: flex; justify-content: space-between; align-items: center; 
+            border: 1px solid rgba(255,255,255,0.04); 
+        }
+        .course-info h3 { font-size: 1.8rem; font-weight: 800; color: #fff; text-transform: uppercase; }
+        .course-info p { color: #777; font-size: 1rem; margin-top: 2px; }
+        
+        .meta-group { display: flex; gap: 12px; }
+        .meta-tag { 
+            background: #000; padding: 10px; border-radius: 10px; 
+            width: 120px; border: 1px solid rgba(255, 204, 51, 0.15); text-align: center; 
+        }
+        .meta-tag span { display: block; font-size: 0.65rem; color: var(--gold); font-weight: 800; text-transform: uppercase; }
+        .meta-tag b { font-size: 1.1rem; color: #fff; }
 
-        .empty-msg { text-align: center; font-size: 2rem; color: #444; padding: 50px; font-family: 'Cinzel'; }
+        .empty-msg { text-align: center; font-size: 1.8rem; color: #333; padding: 60px; font-family: 'Cinzel'; }
     </style>
 </head>
 <body>
     <div class="lesson-panel">
-        <div class="header"><h1>WYXEN</h1><div class="decorator"></div><p style="letter-spacing: 5px; color:#555; text-align:center;">DERS PROGRAMI</p></div>
+        <div class="header"><h1>WYXEN</h1><div class="decorator"></div><p style="letter-spacing: 4px; color:#444; font-size: 0.8rem; text-align:center;">DERS PROGRAMI</p></div>
         <div id="lessonContainer" class="course-list">
-            <div class="empty-msg">Aktif Ders Bulunmamaktadır</div>
+            <div class="empty-msg">Yükleniyor veya Ders Yok...</div>
         </div>
     </div>
 
@@ -43,28 +53,26 @@
             const container = document.getElementById('lessonContainer');
             try {
                 const lessons = JSON.parse(jsonString);
-                if (!lessons || lessons.length === 0) {
+                if (!lessons || Object.keys(lessons).length === 0) {
                     container.innerHTML = '<div class="empty-msg">Aktif Ders Bulunmamaktadır</div>';
                     return;
                 }
-                container.innerHTML = ''; // Temizle
-                lessons.forEach(data => {
-                    const node = `
+                container.innerHTML = '';
+                // Lua'dan gelen tabloyu dönüyoruz
+                Object.values(lessons).forEach(data => {
+                    container.innerHTML += `
                         <div class="course-node">
                             <div class="course-info">
-                                <h3>${data.LessonToOpen || 'Bilinmeyen Ders'}</h3>
-                                <p>${data.Subject || 'Konu Belirtilmedi'} - ${data.ClassRoomToOpen || ''}</p>
+                                <h3>${data.LessonToOpen || 'DERS'}</h3>
+                                <p>${data.Subject || 'Konu Yok'} - ${data.ClassRoomToOpen || 'Salon'}</p>
                             </div>
                             <div class="meta-group">
-                                <div class="meta-tag"><span>TEORİ/PRATİK</span><b>${data.IsTheory || 'N/A'}</b></div>
+                                <div class="meta-tag"><span>YIL</span><b>${data.YearsToGive || 'I'}</b></div>
                                 <div class="meta-tag"><span>SÜRE</span><b style="color:#ffcc33">${data.time || '0'} DK</b></div>
                             </div>
                         </div>`;
-                    container.innerHTML += node;
                 });
-            } catch(e) {
-                container.innerHTML = '<div class="empty-msg">Veri Hatası!</div>';
-            }
+            } catch(e) { container.innerHTML = '<div class="empty-msg">Veri Okunamadı</div>'; }
         }
     </script>
 </body>
