@@ -2,192 +2,57 @@
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
-    <title>Wyxen Academy - Ders Programı</title>
+    <title>Wyxen Academy</title>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
     <style>
-        :root {
-            --gold: #ffcc33;
-            --panel-bg: rgba(14, 16, 22, 0.98);
-        }
-
+        :root { --gold: #ffcc33; --bg: rgba(14, 16, 22, 0.98); }
         * { margin: 0; padding: 0; box-sizing: border-box; overflow: hidden; }
-
-        body {
-            background: transparent;
-            width: 1190px;
-            height: 800px;
-            font-family: 'Montserrat', sans-serif;
-            display: flex;
-            justify-content: center;
-            align-items: flex-start;
-            padding-top: 50px;
-        }
-
-        .lesson-panel {
-            width: 1000px;
-            background: var(--panel-bg);
-            border: 2px solid rgba(255, 204, 51, 0.2);
-            border-radius: 35px;
-            padding: 40px;
-            box-shadow: 0 50px 100px rgba(0,0,0,0.9);
-        }
-
-        .header {
-            text-align: center;
-            margin-bottom: 35px;
-        }
-
-        .header h1 {
-            font-family: 'Cinzel', serif;
-            color: var(--gold);
-            font-size: 3.5rem;
-            letter-spacing: 15px;
-            text-shadow: 0 0 25px rgba(255, 204, 51, 0.2);
-        }
-
-        .header .decorator {
-            height: 2px;
-            width: 300px;
-            background: linear-gradient(90deg, transparent, var(--gold), transparent);
-            margin: 12px auto;
-        }
-
-        .header p {
-            font-size: 0.85rem;
-            letter-spacing: 5px;
-            color: #555;
-            text-transform: uppercase;
-        }
-
-        .course-list { display: flex; flex-direction: column; gap: 15px; }
-
-        .course-node {
-            background: rgba(255,255,255,0.02);
-            border-radius: 20px;
-            padding: 25px 35px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border: 1px solid rgba(255,255,255,0.05);
-            animation: fadeIn 0.5s ease forwards;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .course-info { flex: 1; }
-        .course-info h3 { 
-            font-size: 2rem; 
-            font-weight: 800; 
-            color: #fff;
-            text-transform: uppercase;
-        }
-        
-        .course-info p { 
-            color: #888; 
-            font-size: 1.1rem; 
-            margin-top: 4px;
-        }
-
-        .meta-group {
-            display: flex;
-            gap: 15px;
-            min-width: 300px;
-            justify-content: flex-end;
-        }
-
-        .meta-tag {
-            background: #000;
-            padding: 12px 0;
-            border-radius: 12px;
-            text-align: center;
-            width: 130px;
-            border: 1px solid rgba(255, 204, 51, 0.2);
-        }
-
-        .meta-tag span { 
-            display: block; 
-            font-size: 0.75rem; 
-            color: var(--gold); 
-            font-weight: 800; 
-            margin-bottom: 3px;
-            text-transform: uppercase;
-        }
-
-        .meta-tag b { font-size: 1.2rem; color: #fff; }
-
-        .empty-msg {
-            text-align: center;
-            font-size: 2.2rem;
-            color: #333;
-            padding: 80px;
-            font-family: 'Cinzel', serif;
-            letter-spacing: 2px;
-        }
+        body { background: transparent; width: 1190px; height: 800px; display: flex; justify-content: center; padding-top: 50px; font-family: 'Montserrat'; color: white; }
+        .panel { width: 1000px; background: var(--bg); border: 2px solid rgba(255,204,51,0.2); border-radius: 35px; padding: 40px; box-shadow: 0 50px 100px rgba(0,0,0,0.9); }
+        .header { text-align: center; margin-bottom: 30px; }
+        .header h1 { font-family: 'Cinzel'; color: var(--gold); font-size: 3.5rem; letter-spacing: 15px; }
+        .line { height: 2px; width: 300px; background: linear-gradient(90deg, transparent, var(--gold), transparent); margin: 10px auto; }
+        .list { display: flex; flex-direction: column; gap: 15px; }
+        .item { background: rgba(255,255,255,0.02); border-radius: 20px; padding: 25px; display: flex; justify-content: space-between; align-items: center; border: 1px solid rgba(255,255,255,0.05); }
+        .info h3 { font-size: 1.8rem; font-weight: 800; color: #fff; }
+        .info p { color: #888; font-size: 1.1rem; }
+        .tags { display: flex; gap: 10px; }
+        .tag { background: #000; padding: 10px; border-radius: 12px; width: 130px; border: 1px solid rgba(255,204,51,0.2); text-align: center; }
+        .tag span { display: block; font-size: 0.7rem; color: var(--gold); font-weight: 800; }
+        .tag b { font-size: 1.1rem; }
+        .empty { text-align: center; font-size: 2.2rem; color: #333; padding: 80px; font-family: 'Cinzel'; }
     </style>
 </head>
 <body>
-
-    <div class="lesson-panel">
-        <div class="header">
-            <h1>WYXEN</h1>
-            <div class="decorator"></div> 
-            <p>Ders Programı</p>
-        </div>
-
-        <div id="lessonContainer" class="course-list">
-            <div class="empty-msg">Aktif Ders Bulunmamaktadır</div>
-        </div>
+    <div class="panel">
+        <div class="header"><h1>WYXEN</h1><div class="line"></div><p style="letter-spacing:5px; color:#555">DERS PROGRAMI</p></div>
+        <div id="lessonContainer" class="list"><div class="empty">Ders Bekleniyor...</div></div>
     </div>
-
     <script>
-        function UpdateLessons(jsonString) {
+        window.UpdateLessons = function(jsonString) {
             const container = document.getElementById('lessonContainer');
-            
             try {
-                // Gelen veriyi parse et
-                const rawData = JSON.parse(jsonString);
-                
-                // Veriyi her zaman bir diziye (array) çevir
-                const lessons = Object.values(rawData);
-
-                // Eğer ders yoksa mesajı göster
-                if (!lessons || lessons.length === 0) {
-                    container.innerHTML = '<div class="empty-msg">Aktif Ders Bulunmamaktadır</div>';
+                const data = JSON.parse(jsonString);
+                const lessons = Object.values(data);
+                if (lessons.length === 0) {
+                    container.innerHTML = '<div class="empty">Aktif Ders Bulunmamaktadır</div>';
                     return;
                 }
-
-                container.innerHTML = ''; // Temizle
-
-                // PLUGIN.ActiveLessons tablosundaki verilere göre listele
-                lessons.forEach(data => {
-                    const lessonHTML = `
-                        <div class="course-node">
-                            <div class="course-info">
-                                <h3>${data.LessonToOpen || 'DERS'}</h3>
-                                <p>${data.Subject || 'Konu Belirtilmedi'} - ${data.ClassRoomToOpen || 'Salon Bilgisi Yok'}</p>
+                container.innerHTML = '';
+                lessons.forEach(item => {
+                    container.innerHTML += `
+                        <div class="item">
+                            <div class="info">
+                                <h3>${item.LessonToOpen || 'Bilinmeyen Ders'}</h3>
+                                <p>${item.Subject || ''} - ${item.ClassRoomToOpen || ''}</p>
                             </div>
-                            <div class="meta-group">
-                                <div class="meta-tag">
-                                    <span>SINIF</span>
-                                    <b>${data.YearsToGive || 'I'}</b>
-                                </div>
-                                <div class="meta-tag">
-                                    <span>SÜRE</span>
-                                    <b style="color:var(--gold)">${data.time || '0'} DK</b>
-                                </div>
+                            <div class="tags">
+                                <div class="tag"><span>SINIF</span><b>${item.YearsToGive || 'I'}</b></div>
+                                <div class="tag"><span>SÜRE</span><b style="color:#ffcc33">${item.time || '0'} DK</b></div>
                             </div>
-                        </div>
-                    `;
-                    container.innerHTML += lessonHTML;
+                        </div>`;
                 });
-
-            } catch (e) {
-                console.error("JSON Error:", e);
-                container.innerHTML = '<div class="empty-msg" style="color:red">Veri Bağlantı Hatası</div>';
-            }
+            } catch(e) { console.error(e); }
         }
     </script>
 </body>
