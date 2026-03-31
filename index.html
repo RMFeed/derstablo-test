@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Wyxen Academy - Ders Tablosu</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root { --gold: #ffcc33; --panel-bg: rgba(14, 16, 22, 0.98); }
+        * { margin: 0; padding: 0; box-sizing: border-box; overflow: hidden; }
+        body { background: transparent; width: 1190px; height: 800px; display: flex; justify-content: center; align-items: flex-start; padding-top: 50px; }
+        .lesson-panel { width: 1000px; background: var(--panel-bg); border-radius: 35px; padding: 40px; border: 2px solid rgba(255, 204, 51, 0.2); }
+        .header { text-align: center; margin-bottom: 30px; }
+        .header h1 { font-family: 'Cinzel', serif; color: var(--gold); font-size: 3.5rem; letter-spacing: 15px; }
+        .decorator { height: 2px; width: 300px; background: linear-gradient(90deg, transparent, var(--gold), transparent); margin: 10px auto; }
+        
+        .course-list { display: flex; flex-direction: column; gap: 15px; min-height: 200px; }
+        .course-node { 
+            background: rgba(255,255,255,0.02); border-radius: 20px; padding: 25px; 
+            display: flex; justify-content: space-between; align-items: center; 
+            border: 1px solid rgba(255,255,255,0.05); 
+        }
+        .course-info h3 { font-size: 2rem; font-weight: 800; color: #fff; text-transform: uppercase; }
+        .course-info p { color: #888; font-size: 1.1rem; }
+        
+        .meta-group { display: flex; gap: 15px; }
+        .meta-tag { background: #000; padding: 12px; border-radius: 12px; width: 130px; border: 1px solid rgba(255, 204, 51, 0.2); text-align: center; }
+        .meta-tag span { display: block; font-size: 0.7rem; color: var(--gold); font-weight: 800; margin-bottom: 3px; }
+        .meta-tag b { font-size: 1.2rem; color: #fff; }
+
+        .empty-msg { text-align: center; font-size: 2rem; color: #444; padding: 50px; font-family: 'Cinzel'; }
+    </style>
+</head>
+<body>
+    <div class="lesson-panel">
+        <div class="header"><h1>WYXEN</h1><div class="decorator"></div><p style="letter-spacing: 5px; color:#555; text-align:center;">DERS PROGRAMI</p></div>
+        <div id="lessonContainer" class="course-list">
+            <div class="empty-msg">Aktif Ders Bulunmamaktadır</div>
+        </div>
+    </div>
+
+    <script>
+        function UpdateLessons(jsonString) {
+            const container = document.getElementById('lessonContainer');
+            try {
+                const lessons = JSON.parse(jsonString);
+                if (!lessons || lessons.length === 0) {
+                    container.innerHTML = '<div class="empty-msg">Aktif Ders Bulunmamaktadır</div>';
+                    return;
+                }
+                container.innerHTML = ''; // Temizle
+                lessons.forEach(data => {
+                    const node = `
+                        <div class="course-node">
+                            <div class="course-info">
+                                <h3>${data.LessonToOpen || 'Bilinmeyen Ders'}</h3>
+                                <p>${data.Subject || 'Konu Belirtilmedi'} - ${data.ClassRoomToOpen || ''}</p>
+                            </div>
+                            <div class="meta-group">
+                                <div class="meta-tag"><span>TEORİ/PRATİK</span><b>${data.IsTheory || 'N/A'}</b></div>
+                                <div class="meta-tag"><span>SÜRE</span><b style="color:#ffcc33">${data.time || '0'} DK</b></div>
+                            </div>
+                        </div>`;
+                    container.innerHTML += node;
+                });
+            } catch(e) {
+                container.innerHTML = '<div class="empty-msg">Veri Hatası!</div>';
+            }
+        }
+    </script>
+</body>
+</html>
